@@ -6,13 +6,17 @@ public class Sight : MonoBehaviour
     private float elapsedTime = 0.0f;
     public float detectionAngle = 45f;
     public float detectionDistance = 100f;
-    [SerializeField]
-    private Transform playerTransform;
+    public Transform playerTransform;
     private Vector3 rayDirection;
+    [SerializeField]
+    private EnemyController enemyController;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        if(enemyController == null)
+        {
+            Debug.LogWarning("EnemyController is not assigned.");
+        }
     }
 
     // Update is called once per frame
@@ -37,9 +41,14 @@ public class Sight : MonoBehaviour
             {
                 return;
             }
-            if (hit.collider.name == "FirstPersonPlayer")
+            if (hit.collider.CompareTag("Player"))
             {
+                enemyController.isPlayerDetected = true;
                 Debug.Log("Player detected");
+            }
+            else
+            {
+                enemyController.isPlayerDetected = false;
             }
         }
     }
