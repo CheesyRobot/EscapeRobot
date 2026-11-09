@@ -6,6 +6,9 @@ public class Sight : MonoBehaviour
     private float elapsedTime = 0.0f;
     public float detectionAngle = 45f;
     public float detectionDistance = 100f;
+    private bool previouslyDetected = false;
+
+    public float closeDetectionDistance = 2f; // Distance for close detection
     public Transform playerTransform;
     private Vector3 rayDirection;
     [SerializeField]
@@ -26,7 +29,14 @@ public class Sight : MonoBehaviour
         if (elapsedTime >= detectionInterval)
         {
             CheckSight();
-            elapsedTime = 0.0f;
+            if(previouslyDetected && GameManager.Instance.playerMovement.isHiding)
+            {
+                enemyController.isHidingPlayerDetected = true;
+            }else if (!GameManager.Instance.playerMovement.isHiding)
+            {
+                enemyController.isHidingPlayerDetected = false;
+            }
+                elapsedTime = 0.0f;
         }
     }
 
@@ -34,7 +44,9 @@ public class Sight : MonoBehaviour
     {
         if (playerTransform == null) return;
         rayDirection = playerTransform.position - transform.position;
-        if (Vector3.Angle(transform.forward, rayDirection) < detectionAngle)
+
+        if (Vector3.Angle(transform.forward, rayDirection) < detectionAngle ||
+            rayDirection.magnitude < closeDetectionDistance)
         {
             Physics.Raycast(transform.position, rayDirection, out RaycastHit hit, detectionDistance);
             if (hit.collider == null)
@@ -43,11 +55,13 @@ public class Sight : MonoBehaviour
             }
             if (hit.collider.CompareTag("Player"))
             {
+                previouslyDetected = enemyController.isPlayerDetected;
                 enemyController.isPlayerDetected = true;
-                Debug.Log("Player detected");
+                //Debug.Log("Player detected");
             }
             else
             {
+                previouslyDetected = enemyController.isPlayerDetected;
                 enemyController.isPlayerDetected = false;
             }
         }
@@ -57,6 +71,8 @@ public class Sight : MonoBehaviour
     {
         Gizmos.color = Color.red;
         Gizmos.DrawRay(transform.position, rayDirection);
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, closeDetectionDistance);
         Vector3 frontRay = transform.forward * detectionDistance;
         Vector3 leftRay = Quaternion.AngleAxis(detectionAngle, transform.up) * frontRay;
         Vector3 rightRay = Quaternion.AngleAxis(-detectionAngle, transform.up) * frontRay;

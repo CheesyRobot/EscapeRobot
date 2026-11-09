@@ -12,7 +12,13 @@ public class PatrolState : BaseState
         this.agent = agent;
         Waypoints = waypoints;
     }
-
+    public override void OnEnter()
+    {
+        Debug.Log("Patrol entered");
+        // Go to last point that the agent was trying to reach
+        agent.SetDestination(Waypoints[currentWaypointIndex].position);
+        
+    }
     public override void Update()
     {
         if (Waypoints == null || Waypoints.Count == 0)
@@ -30,12 +36,12 @@ public class PatrolState : BaseState
         if (Waypoints == null || Waypoints.Count == 0)
         { return; }
 
+        currentWaypointIndex++;
         if (currentWaypointIndex >= Waypoints.Count)
         {
             currentWaypointIndex = 0;
         }
 
         agent.SetDestination(Waypoints[currentWaypointIndex].position);
-        currentWaypointIndex++;
     }
 }

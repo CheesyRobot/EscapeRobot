@@ -4,20 +4,20 @@ using static EnemyController;
 
 public class ChaseState : BaseState
 {
-    private float initialSpeed;
+    private float initialSpeed => enemyController.initialSpeed;
     private float chaseSpeed => enemyController.chaseSpeed;
     private NavMeshAgent agent;
     private Transform playerTransform;
     public ChaseState(EnemyController enemyController, NavMeshAgent agent,
-        Transform playerTransform, float initialSpeed) : base(enemyController)
+        Transform playerTransform) : base(enemyController)
     {
         this.agent = agent;
         this.playerTransform = playerTransform;
-        this.initialSpeed = initialSpeed;
     }
 
     public override void OnEnter()
     {
+        Debug.Log("Chase entered");
         agent.speed = chaseSpeed;
     }
 

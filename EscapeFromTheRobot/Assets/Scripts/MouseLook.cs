@@ -36,11 +36,11 @@ public class MouseLook : MonoBehaviour
 
     void Update()
     {
-        m_lookAmt = m_lookAction.ReadValue<Vector2>() * mouseSensitivity * Time.deltaTime;
+        m_lookAmt = mouseSensitivity * Time.deltaTime * m_lookAction.ReadValue<Vector2>();
 
         xRotation -= m_lookAmt.y ;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
-        
+
         transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         playerBody.Rotate(Vector3.up * m_lookAmt.x);
     }

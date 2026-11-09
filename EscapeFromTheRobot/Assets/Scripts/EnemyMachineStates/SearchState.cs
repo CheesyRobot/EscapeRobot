@@ -4,7 +4,11 @@ using UnityEngine.AI;
 public class SearchState : BaseState
 {
     private NavMeshAgent agent;
+    private float initialSpeed => enemyController.initialSpeed;
+    private float searchSpeed => enemyController.searchSpeed;
     private float wanderRadius => enemyController.wanderRadius;
+    private float minRandom => enemyController.minRandom;
+    private float maxRandom => enemyController.maxRandom;
     private float maxWanderDistance => enemyController.maxWanderDistance;
     private float initialDistance;
     public float elapsedTime = 0.0f;
@@ -18,6 +22,7 @@ public class SearchState : BaseState
     public override void OnEnter()
     {
         Debug.Log("Search enteredd");
+        agent.speed = searchSpeed;
     }
 
     public override void Update()
@@ -27,7 +32,7 @@ public class SearchState : BaseState
         {
             Vector3 nextPos = Random.insideUnitSphere * wanderRadius + agent.transform.position;
             // Steer agent towards the player with some randomness
-            nextPos += Random.Range(-0.2f, 0.5f) * (playerTransform.position-agent.transform.position);
+            nextPos += Random.Range(minRandom, maxRandom) * (playerTransform.position-agent.transform.position);
             agent.SetDestination(nextPos);
             initialDistance = agent.remainingDistance;
         }
@@ -35,7 +40,8 @@ public class SearchState : BaseState
 
     public override void OnExit()
     {
-        Debug.Log("Search exited");
+        //Debug.Log("Search exited");
         elapsedTime = 0.0f;
+        agent.speed = initialSpeed;
     }
 }

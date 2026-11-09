@@ -1,4 +1,4 @@
-using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -11,17 +11,27 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private List<Transform> Waypoints; // Potential Queue usage when room generation is made
 
     [Header ("Search Settings")]
+    [Tooltip("How much to steer away from player when searching")]
+    [Range(-1,0)]
+    public float minRandom = -0.2f;
+    [Tooltip("How much to steer closer to player when searching")]
+    [Range(0, 1)]
+    public float maxRandom = 0.5f;
+    public float searchSpeed = 5f;
     public float searchTime = 5.0f;
     public float wanderRadius = 5f;
     public float maxWanderDistance = 20f; // So enemy doesnt go all the way around to another room
 
     [Header ("Chase Settings")]
     public float chaseSpeed = 6f;
-    private float initialSpeed;
+    public float initialSpeed { get; private set; }
 
     [SerializeField]
     private Transform playerTransform;
     public bool isPlayerDetected = false;
+    public bool isHidingPlayerDetected = false;
+
+    bool restartEnemy = false;
 
     private void Awake()
     {
@@ -31,16 +41,17 @@ public class EnemyController : MonoBehaviour
         stateMachine = new StateMachine();
         // Declaring states
         var patrolState = new PatrolState(this,agent,Waypoints);
-        var chaseState = new ChaseState(this,agent,playerTransform,initialSpeed);
+        var chaseState = new ChaseState(this,agent,playerTransform);
         var searchState = new SearchState(this,agent,playerTransform);
 
         // Defining transitions
         At(patrolState, chaseState, new FuncPredicate(() => isPlayerDetected));
-        At(chaseState, searchState, new FuncPredicate(() => !isPlayerDetected));
+        At(chaseState, searchState, new FuncPredicate(() => !isPlayerDetected && !isHidingPlayerDetected));
         At(searchState, chaseState, new FuncPredicate(() => isPlayerDetected));
         At(searchState, patrolState, new FuncPredicate(() => searchState.elapsedTime >= searchTime));
-
+        Any(patrolState, new FuncPredicate(ResetRestartBool));
         stateMachine.SetState(patrolState);
+
     }
 
     void At(IState from, IState to, IPredicate condition) => stateMachine.AddTransition(from, to, condition);
@@ -73,13 +84,40 @@ public class EnemyController : MonoBehaviour
 
     }
 
+    public void RestartEnemy()
+    {
+        isPlayerDetected = false;
+        isHidingPlayerDetected = false;
+        restartEnemy = true;
+    }
+
+    bool ResetRestartBool()
+    {
+        bool returnBool = restartEnemy;
+        if (restartEnemy)
+        {
+            restartEnemy = false;
+        }
+        return returnBool;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
+        //Debug.Log("touched " + other.name);
         if (other.CompareTag("Player"))
         {
             Debug.Log("Player entered enemy trigger. Respawning player.");
             GameManager.Instance.RespawnPlayer();
-            isPlayerDetected = false;
+            RestartEnemy();
+        }
+        if(isHidingPlayerDetected)
+        {
+            if (other.CompareTag("Hiding"))
+            {
+                Debug.Log("Player found. Respawning player.");
+                GameManager.Instance.RespawnPlayer();
+                RestartEnemy();
+            }
         }
     }
 }

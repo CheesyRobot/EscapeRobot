@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
@@ -15,7 +16,9 @@ public class PlayerMovement : MonoBehaviour
     public float groundDistance = 0.4f;
     public LayerMask groundMask;
     private bool isGrounded;
-    
+
+    public bool isHiding = false;
+
     private float speed = 12f;
     public float gravity = -9.81f;
 
@@ -80,5 +83,23 @@ public class PlayerMovement : MonoBehaviour
         transform.SetPositionAndRotation(startPosition, startRotation);
         velocity = Vector3.zero;
         controller.enabled = true;
+        isHiding = false;
     }
+
+    public void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Hiding"))
+        {
+            isHiding = true;
+        }
+    }
+
+    public void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Hiding"))
+        {
+            isHiding = false;
+        }
+    }
+
 }

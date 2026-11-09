@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
-    [SerializeField] private PlayerMovement playerMovement;
+    public PlayerMovement playerMovement;
+    public EnemyController enemyController;
     private void Awake()
     {
         Instance = this;
@@ -12,21 +14,16 @@ public class GameManager : MonoBehaviour
             Debug.LogError("PlayerMovement reference is not set in GameManager.");
         }
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public void RespawnPlayer()
     {
         if (playerMovement == null) return;
         playerMovement.Respawn();
+    }
+
+    public void RestartEnemy()
+    {
+        if (enemyController == null) return;
+        enemyController.RestartEnemy();
     }
 }
