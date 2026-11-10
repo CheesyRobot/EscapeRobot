@@ -13,7 +13,7 @@ public class Sight : MonoBehaviour
     private Vector3 rayDirection;
     [SerializeField]
     private EnemyController enemyController;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+ 
     void Start()
     {
         if(enemyController == null)
@@ -22,7 +22,7 @@ public class Sight : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
+    
     void Update()
     {
         elapsedTime += Time.deltaTime;
@@ -44,7 +44,7 @@ public class Sight : MonoBehaviour
     {
         if (playerTransform == null) return;
         rayDirection = playerTransform.position - transform.position;
-
+        // Check if ray is within viewing angle or within close detection distance
         if (Vector3.Angle(transform.forward, rayDirection) < detectionAngle ||
             rayDirection.magnitude < closeDetectionDistance)
         {

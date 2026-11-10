@@ -1540,7 +1540,7 @@ MonoBehaviour:
   searchTime: 15
   wanderRadius: 8
   maxWanderDistance: 50
-  chaseSpeed: 10
+  chaseSpeed: 12
   playerTransform: {fileID: 628799535}
   isPlayerDetected: 0
   isHidingPlayerDetected: 0

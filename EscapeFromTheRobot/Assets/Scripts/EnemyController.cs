@@ -49,7 +49,8 @@ public class EnemyController : MonoBehaviour
         At(chaseState, searchState, new FuncPredicate(() => !isPlayerDetected && !isHidingPlayerDetected));
         At(searchState, chaseState, new FuncPredicate(() => isPlayerDetected));
         At(searchState, patrolState, new FuncPredicate(() => searchState.elapsedTime >= searchTime));
-        Any(patrolState, new FuncPredicate(ResetRestartBool));
+        // Sets off after bool restartEnemy is true, then the function sets it back to false
+        Any(patrolState, new FuncPredicate(ResetRestartEnemyBool));
         stateMachine.SetState(patrolState);
 
     }
@@ -91,7 +92,7 @@ public class EnemyController : MonoBehaviour
         restartEnemy = true;
     }
 
-    bool ResetRestartBool()
+    bool ResetRestartEnemyBool()
     {
         bool returnBool = restartEnemy;
         if (restartEnemy)
