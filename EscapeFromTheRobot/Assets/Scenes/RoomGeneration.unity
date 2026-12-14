@@ -2429,21 +2429,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6542957666405561948, guid: 9a04226227d5c184dbb70794f197ef12, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 24.75
-      objectReference: {fileID: 0}
     - target: {fileID: 7771600978262477426, guid: 9a04226227d5c184dbb70794f197ef12, type: 3}
       propertyPath: m_Name
       value: TRoom
-      objectReference: {fileID: 0}
-    - target: {fileID: 8122150343778763084, guid: 9a04226227d5c184dbb70794f197ef12, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 24.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 8215111244429864805, guid: 9a04226227d5c184dbb70794f197ef12, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 24.75
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
