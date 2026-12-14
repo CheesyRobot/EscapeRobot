@@ -21,7 +21,7 @@ public class SearchState : BaseState
 
     public override void OnEnter()
     {
-        Debug.Log("Search enteredd");
+        Debug.Log("Search entered");
         agent.speed = searchSpeed;
     }
 

@@ -1117,12 +1117,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9508f4de7f186c7439748d6b1d772feb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  type: 1
   mainExit: {fileID: 6857095556500806947}
   mainEntrance: {fileID: 0}
   extraRooms: []
   waypoints:
   - {fileID: 209309640581430685}
   extraRoomObjects: []
+  bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
 --- !u!1 &8499871206731023044
 GameObject:
   m_ObjectHideFlags: 0

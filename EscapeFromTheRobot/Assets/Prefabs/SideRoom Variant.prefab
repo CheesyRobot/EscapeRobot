@@ -17,6 +17,10 @@ PrefabInstance:
       value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 1965320638182717004, guid: db46a7acd8275564986f79649590222e, type: 3}
+      propertyPath: type
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1965320638182717004, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: mainExit
       value: 
       objectReference: {fileID: 0}

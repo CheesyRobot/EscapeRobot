@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Unity.AI.Navigation;
 using UnityEngine;
@@ -16,57 +17,179 @@ public class RoomGeneration : MonoBehaviour
     public List<RoomData> SideRooms = new List<RoomData>();
     public List<RoomData> InstantiatedRooms;
     private GameManager gameManager;
+    public int retries = 30;
+    public int mapRetries = 3;
+    private RoomData inst;
 
-    void Start()
+    void Awake()
     {
         gameManager = GameManager.Instance;
         InstantiatedRooms = new List<RoomData>();
-        RoomData instantiated;
-        //Instantiate(StartRooms[0], transform, false);
-        instantiated = InstantiateNextRoom(null, StartRooms[0]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[2]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[1]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[0]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[2]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[3]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[4]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[2], false, true);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[5]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[6]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[3], false, true);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[7]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[8]);
-        instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[3]);
+        int g = GenerateRooms();
+        for (int map = 0; map < mapRetries && g == -1;map++) {
+            foreach (RoomData r in InstantiatedRooms) { 
+                Destroy(r.gameObject);
+            }
+            InstantiatedRooms.Clear();
+            roomCount = 0;
+            g = GenerateRooms();
+        }
+        if (g == 0) {
+            Debug.Log("Finished map generation");
+        }
+        else
+        {
+            Debug.Log("Map generation Fail");
+        }
+
         if (navMesh != null)
         {
             navMesh.BuildNavMesh();
         }
+
+        /*inst = InstantiateNextRoom(null, StartRooms[0]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[2]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[1]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[0]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[2]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[3]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[4]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[2], false, true);*/
+        /*inst = InstantiateNextRoom(inst, RoomPrefabs[5]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[6]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[3], false, false, true);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[7]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[8]);
+        inst = InstantiateNextRoom(inst, RoomPrefabs[3]);*/
+
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-
+        foreach (RoomData r in InstantiatedRooms)
+        {
+            foreach (Transform t in r.waypoints)
+            {
+                gameManager.AddEnemyWaypoint(t);
+            }
+        }
     }
 
-    private RoomData InstantiateNextRoom(RoomData lastRoom, RoomData nextRoom, bool invertRoomX = false, bool invertRoomZ = false)
+
+    public int GenerateRooms()
+    {
+        int i = 0;
+        if (StartRooms.Count > 1)
+        {
+            i = Random.Range(0, StartRooms.Count);
+        }
+        inst = InstantiateNextRoom(null, StartRooms[i]);
+        while (roomCount < roomsToGenerate - 1)
+        {
+            i = Random.Range(0, RoomPrefabs.Count);
+            inst = InstantiateNextRoom(inst, RoomPrefabs[i]);
+            if(inst == null)
+            {
+                //Debug.Log("First fail " + InstantiatedRooms.Count);
+
+                inst = InstantiatedRooms[InstantiatedRooms.Count - 1];
+                i = Random.Range(0, RoomPrefabs.Count);
+                inst = InstantiateNextRoom(inst, RoomPrefabs[i]);
+            }
+            if (inst == null)
+            {
+                Debug.Log("Failed to generate a map, retrying....");
+                return -1;
+            }
+        }
+        if (EndRooms.Count > 1)
+        {
+            i = Random.Range(0, StartRooms.Count);
+        }
+        else i = 0;
+        inst = InstantiateNextRoom(inst, EndRooms[i]);
+        if (inst == null)
+        {
+            Debug.Log("Failed to generate a map, retrying....");
+            return -1;
+        }
+        return 0;
+    }
+
+    private RoomData InstantiateNextRoom(RoomData lastRoom, RoomData nextRoom)
     {
         if (nextRoom == null) return null;
-        roomCount++;
         RoomData instantiated;
-        if (invertRoomX) { nextRoom.transform.localScale = new Vector3(-1, 1, 1); }
-        if (invertRoomZ) { nextRoom.transform.localScale = new Vector3(1, 1, -1); }
         if (lastRoom == null) {
             instantiated = Instantiate(nextRoom.gameObject, transform.position, transform.rotation).GetComponent<RoomData>();
+            instantiated.CalculateBounds();
             InstantiatedRooms.Add(instantiated);
+            roomCount++;
             return instantiated;
         }
-        instantiated = InstantiateRoomAt(nextRoom, nextRoom.mainEntrance, lastRoom.mainExit);
+        instantiated = InstantiateRoomAt(nextRoom, nextRoom.mainEntrance, lastRoom.mainExit);//, invertRoomZ);
         AddExtraRooms(instantiated);
-        foreach(Transform t in instantiated.waypoints)
+        instantiated.CalculateBounds();
+        int intersections = 0;
+        int extraCount = 0;
+        int roomcnt = RoomPrefabs.Count;
+        int c = Random.Range(0, roomcnt);
+        for (int i = 0; i < retries; i++)
         {
-            gameManager.AddEnemyWaypoint(t);
+            intersections = 0;
+            foreach (RoomData room in InstantiatedRooms)
+            {
+                if (instantiated.bounds.Intersects(in room.bounds))
+                {
+                    //Debug.Log(instantiated.gameObject.name + " intersects with" + room.gameObject.name);
+                    intersections++;
+                }
+            }
+            if(intersections == 0) { i = retries; }
+            else if(i < retries-1)
+            {
+                extraCount++;
+                //Debug.Log("Retrying");
+                Destroy(instantiated.gameObject);
+                if((lastRoom.extraRooms != null || lastRoom.extraRooms.Count != 0)&& extraCount < lastRoom.extraRooms.Count)
+                {
+                    Quaternion q = lastRoom.mainExit.rotation;
+                    Vector3 p = lastRoom.mainExit.position;
+                    lastRoom.ClearExtraRooms();
+                    lastRoom.mainExit.position = lastRoom.extraRooms[extraCount].position;
+                    lastRoom.mainExit.rotation = lastRoom.extraRooms[extraCount].rotation;
+                    lastRoom.extraRooms[extraCount].rotation = q;
+                    lastRoom.extraRooms[extraCount].position = p;
+                    instantiated = InstantiateRoomAt(nextRoom, nextRoom.mainEntrance, lastRoom.mainExit);
+                    AddExtraRooms(instantiated);
+                    instantiated.CalculateBounds();
+                    AddExtraRooms(lastRoom);
+                    lastRoom.CalculateBounds();
+                } else if(nextRoom.type != RoomData.RoomType.End)
+                {
+                    extraCount = 0;
+                    instantiated = InstantiateRoomAt(RoomPrefabs[c], RoomPrefabs[c].mainEntrance, lastRoom.mainExit);
+                    c++;
+                    if(c >= roomcnt)
+                    {
+                        c = Random.Range(0, roomcnt);
+                    }
+                    AddExtraRooms(instantiated);
+                    instantiated.CalculateBounds();
+                }
+                else
+                {
+                    i = retries;
+                }
+            }
         }
+        if(intersections> 0)
+        {
+            //Debug.Log("Failed to resolve " + lastRoom.gameObject.name + " and " + instantiated.gameObject.name);
+            Destroy(instantiated.gameObject);
+            return null;
+        }
+        roomCount++;
         InstantiatedRooms.Add(instantiated);
         return instantiated;
     }
@@ -78,11 +201,14 @@ public class RoomGeneration : MonoBehaviour
     /// <param name="roomEntrance">The transform of the entrance point to the room</param>
     /// <param name="lastExit">The transform of the last room's exit point</param>
     /// <returns></returns>
-    private RoomData InstantiateRoomAt(RoomData roomData, Transform roomEntrance, Transform lastExit)
+    private RoomData InstantiateRoomAt(RoomData roomData, Transform roomEntrance, Transform lastExit, RoomData parent = null)
     {
         Quaternion beginq = lastExit.rotation;
         Vector3 begin = lastExit.position - beginq * roomEntrance.localPosition;
-        return Instantiate(roomData.gameObject, begin, beginq).GetComponent<RoomData>();
+        if (parent != null)
+            return Instantiate(roomData.gameObject, begin, beginq, parent.gameObject.transform).GetComponent<RoomData>();
+        else
+            return Instantiate(roomData.gameObject, begin, beginq).GetComponent<RoomData>();
     }
 
     private void AddExtraRooms(RoomData roomData) {
@@ -92,16 +218,14 @@ public class RoomGeneration : MonoBehaviour
             {
                 RoomData r;
                 int i = Random.Range(0, 2);
-                //Debug.Log("i = " + i);
                 if (i == 1)
                 {
                     int j = Random.Range(1, SideRooms.Count);
-                    //Debug.Log("j = " + j);
-                    r = InstantiateRoomAt(SideRooms[j], SideRooms[j].mainEntrance, t);
+                    r = InstantiateRoomAt(SideRooms[j], SideRooms[j].mainEntrance, t, roomData);
                 }
                 else
                 {
-                    r = InstantiateRoomAt(SideRooms[0], SideRooms[0].mainEntrance, t);
+                    r = InstantiateRoomAt(SideRooms[0], SideRooms[0].mainEntrance, t, roomData);
                 }
                 roomData.extraRoomObjects.Add(r);
             }

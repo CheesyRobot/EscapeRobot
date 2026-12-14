@@ -1446,12 +1446,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9508f4de7f186c7439748d6b1d772feb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomData
+  type: 2
   mainExit: {fileID: 0}
   mainEntrance: {fileID: 2663508572813051721}
   extraRooms: []
   waypoints:
   - {fileID: 4162027277974677812}
   extraRoomObjects: []
+  bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
 --- !u!1 &6720924983889875071
 GameObject:
   m_ObjectHideFlags: 0
