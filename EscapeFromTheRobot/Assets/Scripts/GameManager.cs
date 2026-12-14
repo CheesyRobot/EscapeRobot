@@ -26,4 +26,9 @@ public class GameManager : MonoBehaviour
         if (enemyController == null) return;
         enemyController.RestartEnemy();
     }
+
+    public void AddEnemyWaypoint(Transform waypoint)
+    {
+        enemyController.AddWaypoint(waypoint);
+    }
 }

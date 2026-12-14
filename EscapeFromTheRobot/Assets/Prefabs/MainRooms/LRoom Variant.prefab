@@ -792,6 +792,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 346897169164300715, guid: 8b5aa71bed7e0fd42b2aa2043763b411, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 346897169164300715, guid: 8b5aa71bed7e0fd42b2aa2043763b411, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 1002335424068820858, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 15
@@ -830,15 +838,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2470651547883153415, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 21.304218
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2470651547883153415, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.850004
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2470651547883153415, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -98.55148
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2470651547883153415, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: m_LocalRotation.w
@@ -880,6 +888,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 14.75
       objectReference: {fileID: 0}
+    - target: {fileID: 4477569079328945723, guid: db46a7acd8275564986f79649590222e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 10.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5237014286760914449, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10
@@ -915,14 +927,6 @@ PrefabInstance:
     - target: {fileID: 6991104106235448028, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: m_Name
       value: LRoom Variant
-      objectReference: {fileID: 0}
-    - target: {fileID: 346897169164300715, guid: 8b5aa71bed7e0fd42b2aa2043763b411, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 346897169164300715, guid: 8b5aa71bed7e0fd42b2aa2043763b411, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

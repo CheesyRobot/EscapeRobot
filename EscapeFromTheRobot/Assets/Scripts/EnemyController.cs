@@ -8,7 +8,7 @@ public class EnemyController : MonoBehaviour
     StateMachine stateMachine;
 
     private NavMeshAgent agent;
-    [SerializeField] private List<Transform> Waypoints; // Potential Queue usage when room generation is made
+    [SerializeField] private List<Transform> Waypoints = new List<Transform>(); // Potential Queue usage when room generation is made
 
     [Header ("Search Settings")]
     [Tooltip("How much to steer away from player when searching")]
@@ -120,5 +120,10 @@ public class EnemyController : MonoBehaviour
                 RestartEnemy();
             }
         }
+    }
+
+    public void AddWaypoint(Transform waypoint)
+    {
+        Waypoints.Add(waypoint);
     }
 }

@@ -15,9 +15,11 @@ public class RoomGeneration : MonoBehaviour
     [Tooltip("First is closed door")]
     public List<RoomData> SideRooms = new List<RoomData>();
     public List<RoomData> InstantiatedRooms;
+    private GameManager gameManager;
 
     void Start()
     {
+        gameManager = GameManager.Instance;
         InstantiatedRooms = new List<RoomData>();
         RoomData instantiated;
         //Instantiate(StartRooms[0], transform, false);
@@ -61,6 +63,10 @@ public class RoomGeneration : MonoBehaviour
         }
         instantiated = InstantiateRoomAt(nextRoom, nextRoom.mainEntrance, lastRoom.mainExit);
         AddExtraRooms(instantiated);
+        foreach(Transform t in instantiated.waypoints)
+        {
+            gameManager.AddEnemyWaypoint(t);
+        }
         InstantiatedRooms.Add(instantiated);
         return instantiated;
     }
