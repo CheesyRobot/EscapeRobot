@@ -14,6 +14,8 @@ public class PatrolState : BaseState
     }
     public override void OnEnter()
     {
+        if (Waypoints == null || Waypoints.Count == 0)
+        { return; }
         Debug.Log("Patrol entered");
         // Go to last point that the agent was trying to reach
         agent.SetDestination(Waypoints[currentWaypointIndex].position);

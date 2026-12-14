@@ -1400,6 +1400,7 @@ MonoBehaviour:
   extraRooms:
   - {fileID: 1531979736520328556}
   - {fileID: 1002335424068820858}
+  extraRoomObjects: []
 --- !u!1 &7073775024813385866
 GameObject:
   m_ObjectHideFlags: 0
@@ -1521,6 +1522,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7129570706199369345}
+  - component: {fileID: 7370791353404838684}
   m_Layer: 0
   m_Name: Geometry
   m_TagString: Untagged
@@ -1556,6 +1558,26 @@ Transform:
   - {fileID: 6272949180497734643}
   m_Father: {fileID: 2470651547883153415}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7370791353404838684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7581330637365529948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffffi
 --- !u!1 &7823452298451145263
 GameObject:
   m_ObjectHideFlags: 0
@@ -1655,6 +1677,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1002335424068820858}
+  - component: {fileID: 8249336242848011889}
   m_Layer: 0
   m_Name: ExtraRoom (1)
   m_TagString: Untagged
@@ -1679,6 +1702,18 @@ Transform:
   - {fileID: 6116016030219215749}
   m_Father: {fileID: 2470651547883153415}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!114 &8249336242848011889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7855016063641284408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4fa41fdfb49894469055d0fccf04441, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectParent
 --- !u!1 &7961852343663731687
 GameObject:
   m_ObjectHideFlags: 0
@@ -1778,6 +1813,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5237014286760914449}
+  - component: {fileID: 7506039926244388364}
   m_Layer: 0
   m_Name: Exit
   m_TagString: Untagged
@@ -1802,6 +1838,18 @@ Transform:
   - {fileID: 2282824527477107218}
   m_Father: {fileID: 2470651547883153415}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7506039926244388364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7972591332441491717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4fa41fdfb49894469055d0fccf04441, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectParent
 --- !u!1 &8468721144190502696
 GameObject:
   m_ObjectHideFlags: 0
@@ -2035,6 +2083,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4091586438216749940}
+  - component: {fileID: 3296860141959941917}
   m_Layer: 0
   m_Name: Entrance
   m_TagString: Untagged
@@ -2059,6 +2108,18 @@ Transform:
   - {fileID: 5285516857744587640}
   m_Father: {fileID: 2470651547883153415}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3296860141959941917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8721131152874108021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4fa41fdfb49894469055d0fccf04441, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectParent
 --- !u!1 &8812951428768917301
 GameObject:
   m_ObjectHideFlags: 0
@@ -2270,6 +2331,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1531979736520328556}
+  - component: {fileID: 8955788340476585222}
   m_Layer: 0
   m_Name: ExtraRoom
   m_TagString: Untagged
@@ -2294,6 +2356,18 @@ Transform:
   - {fileID: 4530027044337933898}
   m_Father: {fileID: 2470651547883153415}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!114 &8955788340476585222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9003221995413739328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4fa41fdfb49894469055d0fccf04441, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectParent
 --- !u!1 &9035238833441172419
 GameObject:
   m_ObjectHideFlags: 0

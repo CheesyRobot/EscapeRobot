@@ -1,10 +1,14 @@
 using System.Collections.Generic;
+using Unity.AI.Navigation;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class RoomGeneration : MonoBehaviour
 {
     public int roomsToGenerate = 30;
     public int roomCount = 0;
+    [SerializeField]
+    private NavMeshSurface navMesh;
     public List<RoomData> RoomPrefabs = new List<RoomData>();
     public List<RoomData> StartRooms = new List<RoomData>();
     public List<RoomData> EndRooms = new List<RoomData>();
@@ -31,6 +35,10 @@ public class RoomGeneration : MonoBehaviour
         instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[7]);
         instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[8]);
         instantiated = InstantiateNextRoom(instantiated, RoomPrefabs[3]);
+        if (navMesh != null)
+        {
+            navMesh.BuildNavMesh();
+        }
     }
 
     // Update is called once per frame
@@ -78,11 +86,11 @@ public class RoomGeneration : MonoBehaviour
             {
                 RoomData r;
                 int i = Random.Range(0, 2);
-                Debug.Log("i = " + i);
+                //Debug.Log("i = " + i);
                 if (i == 1)
                 {
                     int j = Random.Range(1, SideRooms.Count);
-                    Debug.Log("j = " + j);
+                    //Debug.Log("j = " + j);
                     r = InstantiateRoomAt(SideRooms[j], SideRooms[j].mainEntrance, t);
                 }
                 else

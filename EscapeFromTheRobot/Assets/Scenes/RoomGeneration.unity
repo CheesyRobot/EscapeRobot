@@ -507,7 +507,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!136 &486350337
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -597,7 +597,7 @@ Transform:
   m_GameObject: {fileID: 486350336}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.2, y: 1.73, z: -31.7}
+  m_LocalPosition: {x: 4.05, y: 5.9799995, z: -0.95000076}
   m_LocalScale: {x: 1.37, y: 1.37, z: 1.37}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -617,15 +617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a0b2bb6c88c527498feec28d66792e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  Waypoints:
-  - {fileID: 461836279}
-  - {fileID: 808324008}
-  - {fileID: 897809267}
-  - {fileID: 1330728758}
-  - {fileID: 489978124}
-  - {fileID: 1226409532}
-  - {fileID: 1879135545}
-  - {fileID: 1285804699}
+  Waypoints: []
   minRandom: -0.2
   maxRandom: 0.6
   searchSpeed: 6
@@ -877,6 +869,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   roomsToGenerate: 30
   roomCount: 0
+  navMesh: {fileID: 913141135}
   RoomPrefabs:
   - {fileID: 2018857202}
   - {fileID: 1051768445}
@@ -1156,7 +1149,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &913141134
 Transform:
   m_ObjectHideFlags: 0
@@ -1200,9 +1193,9 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.18333334
+  m_VoxelSize: 0.11666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: fe4039c4fc43ce641ba9ccecdf369f6f, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: 89b18f7a92eecca4389464afc6c70789, type: 2}
   m_BuildHeightMesh: 0
 --- !u!1 &953814603
 GameObject:

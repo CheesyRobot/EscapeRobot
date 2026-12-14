@@ -121,6 +121,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2663508572813051721}
+  - component: {fileID: 396441047101796940}
   m_Layer: 0
   m_Name: Entrance
   m_TagString: Untagged
@@ -145,6 +146,18 @@ Transform:
   - {fileID: 4167390596588677954}
   m_Father: {fileID: 8451581745213287322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &396441047101796940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595119262256219583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4fa41fdfb49894469055d0fccf04441, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectParent
 --- !u!1 &763042944750848945
 GameObject:
   m_ObjectHideFlags: 0
@@ -1404,6 +1417,7 @@ MonoBehaviour:
   mainExit: {fileID: 0}
   mainEntrance: {fileID: 2663508572813051721}
   extraRooms: []
+  extraRoomObjects: []
 --- !u!1 &6720924983889875071
 GameObject:
   m_ObjectHideFlags: 0
@@ -1413,6 +1427,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6324292423514932970}
+  - component: {fileID: 2241392949418336033}
   m_Layer: 0
   m_Name: Geometry
   m_TagString: Untagged
@@ -1450,6 +1465,26 @@ Transform:
   - {fileID: 5303790808842441423}
   m_Father: {fileID: 8451581745213287322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2241392949418336033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6720924983889875071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffffi
 --- !u!1 &7127143103088791369
 GameObject:
   m_ObjectHideFlags: 0

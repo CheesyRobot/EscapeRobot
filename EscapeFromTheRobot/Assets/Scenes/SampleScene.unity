@@ -2376,7 +2376,7 @@ MonoBehaviour:
   m_LayerMask:
     serializedVersion: 2
     m_Bits: 119
-  m_UseGeometry: 1
+  m_UseGeometry: 0
   m_DefaultArea: 0
   m_GenerateLinks: 0
   m_IgnoreNavMeshAgent: 1
@@ -6039,6 +6039,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 508878581}
     m_Modifications:
+    - target: {fileID: 5080374932250971959, guid: 902d69190206d0e40a8fff9fc29c676d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8463006151794143035, guid: 902d69190206d0e40a8fff9fc29c676d, type: 3}
       propertyPath: m_Name
       value: Closet

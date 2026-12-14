@@ -108,7 +108,7 @@ public class EnemyController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("Player entered enemy trigger. Respawning player.");
-            GameManager.Instance.RespawnPlayer();
+            //GameManager.Instance.RespawnPlayer();
             RestartEnemy();
         }
         if(isHidingPlayerDetected)
@@ -116,7 +116,7 @@ public class EnemyController : MonoBehaviour
             if (other.CompareTag("Hiding"))
             {
                 Debug.Log("Player found. Respawning player.");
-                GameManager.Instance.RespawnPlayer();
+                //GameManager.Instance.RespawnPlayer();
                 RestartEnemy();
             }
         }

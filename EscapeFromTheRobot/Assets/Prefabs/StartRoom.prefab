@@ -525,6 +525,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7613935684636846225}
+  - component: {fileID: 159224280563784898}
   m_Layer: 0
   m_Name: Geometry
   m_TagString: Untagged
@@ -555,6 +556,26 @@ Transform:
   - {fileID: 7443437375703098877}
   m_Father: {fileID: 1391649800675126985}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &159224280563784898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4927868257830268401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
+  m_SerializedVersion: 0
+  m_OverrideArea: 0
+  m_Area: 0
+  m_OverrideGenerateLinks: 0
+  m_GenerateLinks: 0
+  m_IgnoreFromBuild: 0
+  m_ApplyToChildren: 1
+  m_AffectedAgents: ffffffffi
 --- !u!1 &5939197820021289369
 GameObject:
   m_ObjectHideFlags: 0
@@ -564,6 +585,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6857095556500806947}
+  - component: {fileID: 422274165038800586}
   m_Layer: 0
   m_Name: Exit
   m_TagString: Untagged
@@ -588,6 +610,18 @@ Transform:
   - {fileID: 2144836852598600862}
   m_Father: {fileID: 1391649800675126985}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &422274165038800586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5939197820021289369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4fa41fdfb49894469055d0fccf04441, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectParent
 --- !u!1 &6383980012216878291
 GameObject:
   m_ObjectHideFlags: 0
@@ -1085,6 +1119,7 @@ MonoBehaviour:
   mainExit: {fileID: 6857095556500806947}
   mainEntrance: {fileID: 0}
   extraRooms: []
+  extraRoomObjects: []
 --- !u!1 &8499871206731023044
 GameObject:
   m_ObjectHideFlags: 0
