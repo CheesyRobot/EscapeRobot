@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public int maxEnemyInterval = 6;
     public int openedDoors = 0;
     public int nextEnemySpawn = 0;
+    public int enemyDoorCounter = 0;
     private void Awake()
     {
         Instance = this;
@@ -25,8 +26,14 @@ public class GameManager : MonoBehaviour
 
     public void RespawnPlayer()
     {
+        roomGeneration.GenerateMapAndRetry();
         if (playerMovement == null) return;
         playerMovement.Respawn();
+        openedDoors = 0;
+        SetNextEnemySpawn();
+        enemyDoorCounter = 0;
+        enemyController.RestartEnemy();
+        EnableEnemy(false);
     }
 
     public void RestartEnemy()
@@ -45,6 +52,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public List<Transform> GetWaypoints()
+    {
+        return roomGeneration.GetEnemyWaypoints(openedDoors-3, roomGeneration.roomsToGenerate-1);
+    }
+
     public void EnableEnemy(bool isEnabled)
     {
         enemyController.gameObject.SetActive(isEnabled);
@@ -55,10 +67,22 @@ public class GameManager : MonoBehaviour
         openedDoors++;
         if (openedDoors >= nextEnemySpawn)
         {
+            enemyDoorCounter = 0;
+            SetNextEnemySpawn();
+            if(enemyController.gameObject.activeSelf == true) return;
             Debug.Log("Spawning Enemy");
             EnableEnemy(true);
             RestartEnemy();
-            SetNextEnemySpawn();
+        }
+    }
+
+    public void incrementEnemyDoorCounter()
+    {
+        enemyDoorCounter++;
+        if (enemyDoorCounter >= 3)
+        {
+            RestartEnemy();
+            EnableEnemy(false);
         }
     }
 

@@ -32,44 +32,7 @@ public class RoomGeneration : MonoBehaviour
     {
         gameManager = GameManager.Instance;
         InstantiatedRooms = new List<RoomData>();
-        int g = GenerateRooms();
-        for (int map = 0; map < mapRetries && g == -1;map++) {
-            foreach (RoomData r in InstantiatedRooms) { 
-                Destroy(r.gameObject);
-            }
-            InstantiatedRooms.Clear();
-            roomCount = 0;
-            g = GenerateRooms();
-        }
-        if (g == 0) {
-            Debug.Log("Finished map generation");
-
-        }
-        else
-        {
-            Debug.Log("Map generation fail, loading backup");
-            Random.InitState(backupSeed);
-            foreach (RoomData r in InstantiatedRooms){
-                Destroy(r.gameObject);
-            }
-            InstantiatedRooms.Clear();
-            roomCount = 0;
-            g = GenerateRooms();
-        }
-        foreach (RoomData r in InstantiatedRooms)
-        {
-            foreach (Transform t in r.waypoints)
-            {
-                gameManager.AddEnemyWaypoint(t);
-            }
-            if(r.mainExit)
-                Instantiate(doorPrefab, r.mainExit);
-        }
-
-        if (navMesh != null)
-        {
-            navMesh.BuildNavMesh();
-        }
+        GenerateMapAndRetry();
 
         /*
         RoomData inst;
@@ -90,7 +53,46 @@ public class RoomGeneration : MonoBehaviour
 
     }
 
+    public void GenerateMapAndRetry() {
+        int g = GenerateRooms();
+        for (int map = 0; map < mapRetries && g == -1; map++)
+        {
+            foreach (RoomData r in InstantiatedRooms)
+            {
+                Destroy(r.gameObject);
+            }
+            InstantiatedRooms.Clear();
+            roomCount = 0;
+            g = GenerateRooms();
+        }
+        if (g == 0)
+        {
+            Debug.Log("Finished map generation");
 
+        }
+        else
+        {
+            Debug.Log("Map generation fail, loading backup");
+            Random.InitState(backupSeed);
+            foreach (RoomData r in InstantiatedRooms)
+            {
+                Destroy(r.gameObject);
+            }
+            InstantiatedRooms.Clear();
+            roomCount = 0;
+            g = GenerateRooms();
+        }
+        foreach (RoomData r in InstantiatedRooms)
+        {
+            if (r.mainExit)
+                Instantiate(doorPrefab, r.mainExit);
+        }
+
+        if (navMesh != null)
+        {
+            navMesh.BuildNavMesh();
+        }
+    }
     public int GenerateRooms()
     {
         RoomData inst;
@@ -114,7 +116,7 @@ public class RoomGeneration : MonoBehaviour
             }
             if (inst == null)
             {
-                Debug.Log("Failed to generate a map, retrying....");
+                //Debug.Log("Failed to generate a map, retrying....");
                 return -1;
             }
         }
@@ -126,7 +128,7 @@ public class RoomGeneration : MonoBehaviour
         inst = InstantiateNextRoom(inst, EndRooms[i]);
         if (inst == null)
         {
-            Debug.Log("Failed to generate a map, retrying....");
+            //Debug.Log("Failed to generate a map, retrying....");
             return -1;
         }
 
@@ -270,5 +272,34 @@ public class RoomGeneration : MonoBehaviour
                 }
             }
         }
+    }
+
+    public List<Transform> GetAllEnemyWaypoints()
+    {
+        List<Transform> waypoints = new List<Transform>();
+        foreach (RoomData r in InstantiatedRooms)
+        {
+            foreach (Transform t in r.waypoints)
+            {
+                waypoints.Add(t);
+            }
+        }
+        return waypoints;
+    }
+
+    public List<Transform> GetEnemyWaypoints(int startIndex, int endIndex)
+    {
+        if(startIndex < 0) startIndex = 0;
+        if (endIndex >= InstantiatedRooms.Count) endIndex = InstantiatedRooms.Count-1;
+        List<Transform> waypoints = new List<Transform>();
+        for (int i = startIndex; i <= endIndex; i++)
+        {
+            RoomData r = InstantiatedRooms[i];
+            foreach (Transform t in r.waypoints)
+            {
+                waypoints.Add(t);
+            }
+        }
+        return waypoints;
     }
 }

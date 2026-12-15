@@ -6,7 +6,7 @@ public class PatrolState : BaseState
 {
     private NavMeshAgent agent;
     private List<Transform> Waypoints => enemyController.Waypoints;
-    int currentWaypointIndex = 0;
+    public int currentWaypointIndex = 0;
     public PatrolState(EnemyController enemyController, NavMeshAgent agent) : base(enemyController)
     {
         this.agent = agent;
@@ -40,9 +40,8 @@ public class PatrolState : BaseState
         currentWaypointIndex++;
         if (currentWaypointIndex >= Waypoints.Count)
         {
-            currentWaypointIndex = 0;
-        }
-
-        agent.SetDestination(Waypoints[currentWaypointIndex].position);
+            GameManager.Instance.EnableEnemy(false);
+        }else
+            agent.SetDestination(Waypoints[currentWaypointIndex].position);
     }
 }

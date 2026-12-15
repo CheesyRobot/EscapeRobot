@@ -9,15 +9,15 @@ public class DoorController : MonoBehaviour
     {
         if (other.CompareTag("Player") || other.CompareTag("Enemy"))
         {
-            animator.Play("DoorOpen");
-            GameManager.Instance.incrementOpenedDoors();
-            GetComponent<Collider>().enabled = false;
             if (other.CompareTag("Enemy"))
             {
-                Debug.Log("Enemy entered the door, restarting enemy.");
-                GameManager.Instance.RestartEnemy();
-                GameManager.Instance.EnableEnemy(false);
+                GameManager.Instance.incrementEnemyDoorCounter();
+                if (GameManager.Instance.enemyDoorCounter > 1) return;
             }
+            animator.Play("DoorOpen");
+            GetComponent<AudioSource>().Play();
+            GameManager.Instance.incrementOpenedDoors();
+            GetComponent<Collider>().enabled = false;
         }
     }
 }

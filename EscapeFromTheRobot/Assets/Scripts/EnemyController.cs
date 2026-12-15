@@ -6,6 +6,9 @@ using UnityEngine.AI;
 public class EnemyController : MonoBehaviour
 {
     StateMachine stateMachine;
+    GameManager gameManager;
+    public AudioClip chaseSound;
+    private AudioSource audioSource;
 
     private NavMeshAgent agent;
     public List<Transform> Waypoints = new List<Transform>(); // Potential Queue usage when room generation is made
@@ -32,17 +35,22 @@ public class EnemyController : MonoBehaviour
     public bool isHidingPlayerDetected = false;
 
     bool restartEnemy = false;
+    PatrolState patrolState;
+    ChaseState chaseState;
+    SearchState searchState;
 
     private void Awake()
     {
+        audioSource = GetComponent<AudioSource>();
+        gameManager = GameManager.Instance;
         agent = GetComponent<NavMeshAgent>();
         initialSpeed = agent.speed;
 
         stateMachine = new StateMachine();
         // Declaring states
-        var patrolState = new PatrolState(this,agent);
-        var chaseState = new ChaseState(this,agent,playerTransform);
-        var searchState = new SearchState(this,agent,playerTransform);
+        patrolState = new PatrolState(this,agent);
+        chaseState = new ChaseState(this,agent,playerTransform);
+        searchState = new SearchState(this,agent,playerTransform);
 
         // Defining transitions
         At(patrolState, chaseState, new FuncPredicate(() => isPlayerDetected));
@@ -52,7 +60,6 @@ public class EnemyController : MonoBehaviour
         // Sets off after bool restartEnemy is true, then the function sets it back to false
         Any(patrolState, new FuncPredicate(ResetRestartEnemyBool));
         stateMachine.SetState(patrolState);
-
     }
 
     void At(IState from, IState to, IPredicate condition) => stateMachine.AddTransition(from, to, condition);
@@ -61,7 +68,6 @@ public class EnemyController : MonoBehaviour
     void Any(IState to, IPredicate condition) => stateMachine.AddAnyTransition(to, condition);
     void Start()
     {
-        Waypoints = GameManager.Instance.Waypoints;
         if (playerTransform == null)
         {
             Debug.LogWarning("playerTransform is not assigned.");
@@ -87,8 +93,13 @@ public class EnemyController : MonoBehaviour
 
     public void RestartEnemy()
     {
+        if (!this.didAwake) return;
         isPlayerDetected = false;
         isHidingPlayerDetected = false;
+        ReplaceEnemyWaypoints(gameManager.GetWaypoints());
+        patrolState.currentWaypointIndex = 0;
+        if(Waypoints.Count != 0)
+            agent.Warp(Waypoints[0].position);
         restartEnemy = true;
     }
 
@@ -107,8 +118,13 @@ public class EnemyController : MonoBehaviour
         //Debug.Log("touched " + other.name);
         if (other.CompareTag("Player"))
         {
+            if(gameManager.playerMovement.isHiding)
+            {
+                Debug.Log("Player is hiding. Enemy cannot detect.");
+                return;
+            }
             Debug.Log("Player entered enemy trigger. Respawning player.");
-            GameManager.Instance.RespawnPlayer();
+            gameManager.RespawnPlayer();
             RestartEnemy();
         }
         if(isHidingPlayerDetected)
@@ -116,7 +132,7 @@ public class EnemyController : MonoBehaviour
             if (other.CompareTag("Hiding"))
             {
                 Debug.Log("Player found. Respawning player.");
-                GameManager.Instance.RespawnPlayer();
+                gameManager.RespawnPlayer();
                 RestartEnemy();
             }
         }
@@ -125,5 +141,20 @@ public class EnemyController : MonoBehaviour
     public void AddWaypoint(Transform waypoint)
     {
         Waypoints.Add(waypoint);
+    }
+
+    public void ReplaceEnemyWaypoints(List<Transform> waypoints)
+    {
+        Waypoints.Clear();
+        Waypoints.AddRange(waypoints);
+    }
+    public void RemoveWaypointAt(int index)
+    {
+        Waypoints.RemoveAt(index);
+    }
+
+    public void PlayChaseSound()
+    {
+        audioSource.PlayOneShot(chaseSound);
     }
 }

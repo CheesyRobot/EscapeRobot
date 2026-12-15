@@ -18,6 +18,7 @@ public class ChaseState : BaseState
     public override void OnEnter()
     {
         Debug.Log("Chase entered");
+        enemyController.PlayChaseSound();
         agent.speed = chaseSpeed;
     }
 
