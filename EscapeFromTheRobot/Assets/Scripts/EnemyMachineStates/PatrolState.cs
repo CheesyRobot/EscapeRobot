@@ -5,12 +5,11 @@ using UnityEngine.AI;
 public class PatrolState : BaseState
 {
     private NavMeshAgent agent;
-    private List<Transform> Waypoints;
+    private List<Transform> Waypoints => enemyController.Waypoints;
     int currentWaypointIndex = 0;
-    public PatrolState(EnemyController enemyController, NavMeshAgent agent, List<Transform> waypoints) : base(enemyController)
+    public PatrolState(EnemyController enemyController, NavMeshAgent agent) : base(enemyController)
     {
         this.agent = agent;
-        Waypoints = waypoints;
     }
     public override void OnEnter()
     {

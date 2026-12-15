@@ -116,6 +116,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: LongRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 8787995918022117650, guid: db46a7acd8275564986f79649590222e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 8787995918022117650, guid: db46a7acd8275564986f79649590222e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8787995918022117650, guid: db46a7acd8275564986f79649590222e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8787995918022117650, guid: db46a7acd8275564986f79649590222e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8787995918022117650, guid: db46a7acd8275564986f79649590222e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 9156407475746857284, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 9

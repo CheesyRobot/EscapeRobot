@@ -12,11 +12,10 @@ public class RoomData : MonoBehaviour
     }
     public RoomType type = RoomType.Main;
     public Transform mainExit;
-    public bool mainExitIsEmpty = false;
     public Transform mainEntrance;
-    public bool mainEntranceIsEmpty = false;
     public List<Transform> extraRooms;
     public List<Transform> waypoints;
+    public List<Transform> objectSpots;
     public List<RoomData> extraRoomObjects = new List<RoomData>();
     public Bounds bounds;
 

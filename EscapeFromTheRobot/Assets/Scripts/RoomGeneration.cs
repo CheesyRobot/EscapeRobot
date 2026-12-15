@@ -16,6 +16,10 @@ public class RoomGeneration : MonoBehaviour
     [Tooltip("First is closed door")]
     public List<RoomData> SideRooms = new List<RoomData>();
     public List<RoomData> InstantiatedRooms;
+    [SerializeField]
+    private GameObject closetPrefab;
+    [SerializeField]
+    private int maxClosetsPerRoom = 1;
     private GameManager gameManager;
     public int retries = 30;
     public int mapRetries = 3;
@@ -41,10 +45,18 @@ public class RoomGeneration : MonoBehaviour
         {
             Debug.Log("Map generation Fail");
         }
+        foreach (RoomData r in InstantiatedRooms)
+        {
+            foreach (Transform t in r.waypoints)
+            {
+                gameManager.AddEnemyWaypoint(t);
+            }
+        }
 
         if (navMesh != null)
         {
             navMesh.BuildNavMesh();
+            GameManager.Instance.EnableEnemy(true);
         }
 
         /*inst = InstantiateNextRoom(null, StartRooms[0]);
@@ -62,17 +74,6 @@ public class RoomGeneration : MonoBehaviour
         inst = InstantiateNextRoom(inst, RoomPrefabs[8]);
         inst = InstantiateNextRoom(inst, RoomPrefabs[3]);*/
 
-    }
-
-    private void Start()
-    {
-        foreach (RoomData r in InstantiatedRooms)
-        {
-            foreach (Transform t in r.waypoints)
-            {
-                gameManager.AddEnemyWaypoint(t);
-            }
-        }
     }
 
 
@@ -112,6 +113,28 @@ public class RoomGeneration : MonoBehaviour
         {
             Debug.Log("Failed to generate a map, retrying....");
             return -1;
+        }
+
+        foreach(RoomData r in InstantiatedRooms)
+        {
+            int placeindex = 0;
+            int spots = maxClosetsPerRoom;
+            spots = Mathf.Clamp(Random.Range(0, maxClosetsPerRoom * 3), 0, maxClosetsPerRoom);
+            if(r.objectSpots.Count > 0)
+                for (int k = 0; k < spots; k++) {
+                    placeindex = Random.Range(0, r.objectSpots.Count);
+                    Instantiate(closetPrefab, r.objectSpots[placeindex]);
+                }
+            foreach(RoomData s in r.extraRoomObjects)
+            {
+                spots = Mathf.Clamp(Random.Range(0, maxClosetsPerRoom * 3), 0, maxClosetsPerRoom);
+                if (s.objectSpots.Count == 0) continue;
+                for (int k = 0; k < spots; k++)
+                {
+                    placeindex = Random.Range(0, s.objectSpots.Count);
+                    Instantiate(closetPrefab, s.objectSpots[placeindex]);
+                }
+            }
         }
         return 0;
     }
@@ -218,16 +241,16 @@ public class RoomGeneration : MonoBehaviour
             {
                 RoomData r;
                 int i = Random.Range(0, 2);
-                if (i == 1)
+                if (i > 0)
                 {
                     int j = Random.Range(1, SideRooms.Count);
                     r = InstantiateRoomAt(SideRooms[j], SideRooms[j].mainEntrance, t, roomData);
+                    roomData.extraRoomObjects.Add(r);
                 }
                 else
                 {
                     r = InstantiateRoomAt(SideRooms[0], SideRooms[0].mainEntrance, t, roomData);
                 }
-                roomData.extraRoomObjects.Add(r);
             }
         }
     }

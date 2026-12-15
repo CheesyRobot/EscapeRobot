@@ -124,6 +124,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SideDoor Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4989743624063737062, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
+      propertyPath: 'objectSpots.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4989743624063737062, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
+      propertyPath: 'objectSpots.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 7399737416233138654, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -177,6 +185,9 @@ PrefabInstance:
     - {fileID: 2529479343568732521, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
     - {fileID: 4346537958631866912, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
     - {fileID: 432105280029208459, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
+    - {fileID: 32818171778732747, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
+    - {fileID: 3911788489527021142, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
+    - {fileID: 7678898200514792286, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4361818831396699179, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
       insertIndex: -1

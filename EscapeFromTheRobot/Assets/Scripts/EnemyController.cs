@@ -8,7 +8,7 @@ public class EnemyController : MonoBehaviour
     StateMachine stateMachine;
 
     private NavMeshAgent agent;
-    [SerializeField] private List<Transform> Waypoints = new List<Transform>(); // Potential Queue usage when room generation is made
+    public List<Transform> Waypoints = new List<Transform>(); // Potential Queue usage when room generation is made
 
     [Header ("Search Settings")]
     [Tooltip("How much to steer away from player when searching")]
@@ -40,7 +40,7 @@ public class EnemyController : MonoBehaviour
 
         stateMachine = new StateMachine();
         // Declaring states
-        var patrolState = new PatrolState(this,agent,Waypoints);
+        var patrolState = new PatrolState(this,agent);
         var chaseState = new ChaseState(this,agent,playerTransform);
         var searchState = new SearchState(this,agent,playerTransform);
 
@@ -61,7 +61,7 @@ public class EnemyController : MonoBehaviour
     void Any(IState to, IPredicate condition) => stateMachine.AddAnyTransition(to, condition);
     void Start()
     {
-        
+        Waypoints = GameManager.Instance.Waypoints;
         if (playerTransform == null)
         {
             Debug.LogWarning("playerTransform is not assigned.");
@@ -108,7 +108,7 @@ public class EnemyController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("Player entered enemy trigger. Respawning player.");
-            //GameManager.Instance.RespawnPlayer();
+            GameManager.Instance.RespawnPlayer();
             RestartEnemy();
         }
         if(isHidingPlayerDetected)
@@ -116,7 +116,7 @@ public class EnemyController : MonoBehaviour
             if (other.CompareTag("Hiding"))
             {
                 Debug.Log("Player found. Respawning player.");
-                //GameManager.Instance.RespawnPlayer();
+                GameManager.Instance.RespawnPlayer();
                 RestartEnemy();
             }
         }

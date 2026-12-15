@@ -507,7 +507,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!136 &486350337
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -899,8 +899,10 @@ MonoBehaviour:
   - {fileID: 393059898}
   - {fileID: 310753954}
   InstantiatedRooms: []
+  closetPrefab: {fileID: 8463006151794143035, guid: 902d69190206d0e40a8fff9fc29c676d, type: 3}
+  maxClosetsPerRoom: 1
   retries: 30
-  mapRetries: 10
+  mapRetries: 15
 --- !u!114 &704406468 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8309308495099154692, guid: 08f3f6014e67e184b8c6a9cf009bdd37, type: 3}
@@ -1208,7 +1210,7 @@ MonoBehaviour:
   m_LayerMask:
     serializedVersion: 2
     m_Bits: 119
-  m_UseGeometry: 1
+  m_UseGeometry: 0
   m_DefaultArea: 0
   m_GenerateLinks: 0
   m_IgnoreNavMeshAgent: 1
@@ -1802,6 +1804,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   playerMovement: {fileID: 628799536}
   enemyController: {fileID: 486350341}
+  Waypoints: []
 --- !u!4 &1932129046
 Transform:
   m_ObjectHideFlags: 0
