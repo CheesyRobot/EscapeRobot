@@ -16,14 +16,17 @@ public class RoomGeneration : MonoBehaviour
     [Tooltip("First is closed door")]
     public List<RoomData> SideRooms = new List<RoomData>();
     public List<RoomData> InstantiatedRooms;
+    //public List<GameObject> InstantiatedDoors;
     [SerializeField]
     private GameObject closetPrefab;
     [SerializeField]
     private int maxClosetsPerRoom = 1;
+    [SerializeField]
+    private GameObject doorPrefab;
     private GameManager gameManager;
     public int retries = 30;
     public int mapRetries = 3;
-    private RoomData inst;
+    public int backupSeed = 2; // In case map generation fails
 
     void Awake()
     {
@@ -40,10 +43,18 @@ public class RoomGeneration : MonoBehaviour
         }
         if (g == 0) {
             Debug.Log("Finished map generation");
+
         }
         else
         {
-            Debug.Log("Map generation Fail");
+            Debug.Log("Map generation fail, loading backup");
+            Random.InitState(backupSeed);
+            foreach (RoomData r in InstantiatedRooms){
+                Destroy(r.gameObject);
+            }
+            InstantiatedRooms.Clear();
+            roomCount = 0;
+            g = GenerateRooms();
         }
         foreach (RoomData r in InstantiatedRooms)
         {
@@ -51,15 +62,18 @@ public class RoomGeneration : MonoBehaviour
             {
                 gameManager.AddEnemyWaypoint(t);
             }
+            if(r.mainExit)
+                Instantiate(doorPrefab, r.mainExit);
         }
 
         if (navMesh != null)
         {
             navMesh.BuildNavMesh();
-            GameManager.Instance.EnableEnemy(true);
         }
 
-        /*inst = InstantiateNextRoom(null, StartRooms[0]);
+        /*
+        RoomData inst;
+        inst = InstantiateNextRoom(null, StartRooms[0]);
         inst = InstantiateNextRoom(inst, RoomPrefabs[2]);
         inst = InstantiateNextRoom(inst, RoomPrefabs[1]);
         inst = InstantiateNextRoom(inst, RoomPrefabs[0]);
@@ -79,6 +93,7 @@ public class RoomGeneration : MonoBehaviour
 
     public int GenerateRooms()
     {
+        RoomData inst;
         int i = 0;
         if (StartRooms.Count > 1)
         {
@@ -115,6 +130,7 @@ public class RoomGeneration : MonoBehaviour
             return -1;
         }
 
+        // Place closets, first in main room then in extra rooms
         foreach(RoomData r in InstantiatedRooms)
         {
             int placeindex = 0;
@@ -250,6 +266,7 @@ public class RoomGeneration : MonoBehaviour
                 else
                 {
                     r = InstantiateRoomAt(SideRooms[0], SideRooms[0].mainEntrance, t, roomData);
+                    roomData.doorObjects.Add(r);
                 }
             }
         }

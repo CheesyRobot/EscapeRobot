@@ -17,6 +17,7 @@ public class RoomData : MonoBehaviour
     public List<Transform> waypoints;
     public List<Transform> objectSpots;
     public List<RoomData> extraRoomObjects = new List<RoomData>();
+    public List<RoomData> doorObjects = new List<RoomData>();
     public Bounds bounds;
 
 
@@ -46,7 +47,12 @@ public class RoomData : MonoBehaviour
         {
             Destroy(r.gameObject);
         }
+        foreach (RoomData r in doorObjects)
+        {
+            Destroy(r.gameObject);
+        }
         extraRoomObjects.Clear();
+        doorObjects.Clear();
     }
 
     public void OnDrawGizmos()

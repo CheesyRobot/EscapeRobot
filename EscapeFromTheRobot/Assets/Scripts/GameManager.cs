@@ -7,7 +7,12 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
     public PlayerMovement playerMovement;
     public EnemyController enemyController;
+    public RoomGeneration roomGeneration;
     public List<Transform> Waypoints = new List<Transform>();
+    public int minEnemyInterval = 4;
+    public int maxEnemyInterval = 6;
+    public int openedDoors = 0;
+    public int nextEnemySpawn = 0;
     private void Awake()
     {
         Instance = this;
@@ -15,6 +20,7 @@ public class GameManager : MonoBehaviour
         {
             Debug.LogError("PlayerMovement reference is not set in GameManager.");
         }
+        SetNextEnemySpawn();
     }
 
     public void RespawnPlayer()
@@ -42,5 +48,23 @@ public class GameManager : MonoBehaviour
     public void EnableEnemy(bool isEnabled)
     {
         enemyController.gameObject.SetActive(isEnabled);
+    }
+
+    public void incrementOpenedDoors()
+    {
+        openedDoors++;
+        if (openedDoors >= nextEnemySpawn)
+        {
+            Debug.Log("Spawning Enemy");
+            EnableEnemy(true);
+            RestartEnemy();
+            SetNextEnemySpawn();
+        }
+    }
+
+    public void SetNextEnemySpawn()
+    {
+        int interval = Random.Range(minEnemyInterval, maxEnemyInterval + 1);
+        nextEnemySpawn = openedDoors + interval;
     }
 }
