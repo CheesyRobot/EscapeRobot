@@ -149,12 +149,6 @@ public class RoomGeneration : MonoBehaviour
             spots = Mathf.Clamp(Random.Range(0, maxClosetsPerRoom * 3), 0, maxClosetsPerRoom);
             if(r.objectSpots.Count > 0)
                 for (int k = 0; k < spots; k++) {
-                    if (spots >= r.objectSpots.Count)
-                    {
-                        placeindex++;
-                        if (placeindex > r.objectSpots.Count - 1) placeindex = 0;
-                    }
-                    else
                         placeindex = Random.Range(0, r.objectSpots.Count);
                     if (r.objectSpotsOccupied[placeindex]) continue;
                     Instantiate(closetPrefab, r.objectSpots[placeindex]);
@@ -167,11 +161,6 @@ public class RoomGeneration : MonoBehaviour
                 if (s.objectSpots == null || s.objectSpots.Count == 0) continue;
                 for (int k = 0; k < spots; k++)
                 {
-                    if (spots >= s.objectSpots.Count) { 
-                        placeindex++;
-                        if (placeindex > s.objectSpots.Count - 1) placeindex = 0;
-                    }
-                    else
                         placeindex = Random.Range(0, s.objectSpots.Count);
                     if (s.objectSpotsOccupied[placeindex]) continue;
                     Instantiate(closetPrefab, s.objectSpots[placeindex]);

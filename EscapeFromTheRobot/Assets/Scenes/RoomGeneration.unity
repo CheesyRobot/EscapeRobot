@@ -1028,6 +1028,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   roomsToGenerate: 30
   roomCount: 0
+  retries: 30
+  mapRetries: 15
+  backupSeed: 2
+  maxClosetsPerRoom: 3
   navMesh: {fileID: 913141135}
   RoomPrefabs:
   - {fileID: 2018857202}
@@ -1049,11 +1053,7 @@ MonoBehaviour:
   - {fileID: 310753954}
   InstantiatedRooms: []
   closetPrefab: {fileID: 8463006151794143035, guid: 902d69190206d0e40a8fff9fc29c676d, type: 3}
-  maxClosetsPerRoom: 2
   doorPrefab: {fileID: 6575239186971177030, guid: d1e1636d2042e9f449de04e669701b80, type: 3}
-  retries: 30
-  mapRetries: 15
-  backupSeed: 2
 --- !u!114 &704406468 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8309308495099154692, guid: 08f3f6014e67e184b8c6a9cf009bdd37, type: 3}
