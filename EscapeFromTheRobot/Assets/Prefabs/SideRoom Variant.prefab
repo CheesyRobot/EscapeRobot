@@ -255,6 +255,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1965320638182717004, guid: db46a7acd8275564986f79649590222e, type: 3}
+      propertyPath: objectSpots.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1965320638182717004, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: 'extraRooms.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
@@ -262,6 +266,10 @@ PrefabInstance:
       propertyPath: 'extraRooms.Array.data[1]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1965320638182717004, guid: db46a7acd8275564986f79649590222e, type: 3}
+      propertyPath: 'objectSpots.Array.data[2]'
+      value: 
+      objectReference: {fileID: 100185615198057467}
     - target: {fileID: 2470651547883153415, guid: db46a7acd8275564986f79649590222e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -43.5

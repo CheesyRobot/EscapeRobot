@@ -125,6 +125,10 @@ PrefabInstance:
       value: SideDoor Variant
       objectReference: {fileID: 0}
     - target: {fileID: 4989743624063737062, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
+      propertyPath: objectSpots.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4989743624063737062, guid: e48223e026bf490448cd3e3fc235b605, type: 3}
       propertyPath: 'objectSpots.Array.data[0]'
       value: 
       objectReference: {fileID: 0}

@@ -17,19 +17,16 @@ public class RoomData : MonoBehaviour
     public List<Transform> extraRooms;
     public List<Transform> waypoints;
     public List<Transform> objectSpots;
+    public List<bool> objectSpotsOccupied;
     public List<RoomData> extraRoomObjects = new List<RoomData>();
     public List<RoomData> doorObjects = new List<RoomData>();
     public Bounds bounds;
     public DoorController myEntranceDoor;
-    /*private NavMeshSurface navMesh;
 
-    public void Start()
+    public void Awake()
     {
-        navMesh = GetComponentInChildren<NavMeshSurface>();
-        if (navMesh == null) return;
-        navMesh.BuildNavMesh();
-    }*/
-
+        objectSpotsOccupied = new List<bool>(new bool[objectSpots.Count]);
+    }
     public void CalculateBounds()
     {
         Physics.SyncTransforms();

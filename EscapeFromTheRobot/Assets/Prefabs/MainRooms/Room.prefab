@@ -1672,7 +1672,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2470651547883153415}
   - component: {fileID: 1965320638182717004}
-  - component: {fileID: 1622156395316433846}
   m_Layer: 0
   m_Name: Room
   m_TagString: Untagged
@@ -1732,38 +1731,6 @@ MonoBehaviour:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   myEntranceDoor: {fileID: 0}
---- !u!114 &1622156395316433846
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6991104106235448028}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
-  m_SerializedVersion: 0
-  m_AgentTypeID: 0
-  m_CollectObjects: 2
-  m_Size: {x: 10, y: 10, z: 10}
-  m_Center: {x: 0, y: 2, z: 0}
-  m_LayerMask:
-    serializedVersion: 2
-    m_Bits: 119
-  m_UseGeometry: 0
-  m_DefaultArea: 0
-  m_GenerateLinks: 0
-  m_IgnoreNavMeshAgent: 1
-  m_IgnoreNavMeshObstacle: 1
-  m_OverrideTileSize: 0
-  m_TileSize: 256
-  m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.11666667
-  m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 8172431f5273c2e40a5378b248d885d4, type: 2}
-  m_BuildHeightMesh: 0
 --- !u!1 &7073775024813385866
 GameObject:
   m_ObjectHideFlags: 0
@@ -2313,7 +2280,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5237014286760914449}
   - component: {fileID: 7506039926244388364}
-  - component: {fileID: 566467892709783458}
   m_Layer: 0
   m_Name: Exit
   m_TagString: Untagged
@@ -2350,31 +2316,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4fa41fdfb49894469055d0fccf04441, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectParent
---- !u!114 &566467892709783458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7972591332441491717}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6eeb5dc026fdf4b488bc7ae0138ab719, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshLink
-  m_SerializedVersion: 1
-  m_AgentTypeID: 0
-  m_StartPoint: {x: 0, y: 0, z: 0}
-  m_EndPoint: {x: 0, y: 0, z: 0}
-  m_StartTransform: {fileID: 0}
-  m_EndTransform: {fileID: 0}
-  m_Activated: 1
-  m_Width: 1.5
-  m_CostModifier: 1
-  m_IsOverridingCost: 0
-  m_Bidirectional: 1
-  m_AutoUpdatePosition: 0
-  m_Area: 0
 --- !u!1 &8468721144190502696
 GameObject:
   m_ObjectHideFlags: 0
@@ -2640,7 +2581,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4091586438216749940}
   - component: {fileID: 3296860141959941917}
-  - component: {fileID: 616664489615732267}
   m_Layer: 0
   m_Name: Entrance
   m_TagString: Untagged
@@ -2677,31 +2617,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4fa41fdfb49894469055d0fccf04441, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectParent
---- !u!114 &616664489615732267
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8721131152874108021}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6eeb5dc026fdf4b488bc7ae0138ab719, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshLink
-  m_SerializedVersion: 1
-  m_AgentTypeID: 0
-  m_StartPoint: {x: 0, y: 0, z: 0}
-  m_EndPoint: {x: 0, y: 0, z: 0}
-  m_StartTransform: {fileID: 0}
-  m_EndTransform: {fileID: 0}
-  m_Activated: 1
-  m_Width: 1.5
-  m_CostModifier: 1
-  m_IsOverridingCost: 0
-  m_Bidirectional: 1
-  m_AutoUpdatePosition: 0
-  m_Area: 0
 --- !u!1 &8812951428768917301
 GameObject:
   m_ObjectHideFlags: 0
