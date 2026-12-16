@@ -8,6 +8,11 @@ public class RoomGeneration : MonoBehaviour
 {
     public int roomsToGenerate = 30;
     public int roomCount = 0;
+    public int retries = 30;
+    public int mapRetries = 3;
+    public int backupSeed = 2; // In case map generation fails
+    [SerializeField]
+    private int maxClosetsPerRoom = 1;
     [SerializeField]
     private NavMeshSurface navMesh;
     public List<RoomData> RoomPrefabs = new List<RoomData>();
@@ -19,17 +24,11 @@ public class RoomGeneration : MonoBehaviour
     [SerializeField]
     private GameObject closetPrefab;
     [SerializeField]
-    private int maxClosetsPerRoom = 1;
-    [SerializeField]
     private GameObject doorPrefab;
-    private GameManager gameManager;
-    public int retries = 30;
-    public int mapRetries = 3;
-    public int backupSeed = 2; // In case map generation fails
+    
 
     void Awake()
     {
-        gameManager = GameManager.Instance;
         InstantiatedRooms = new List<RoomData>();
         GenerateMapAndRetry();
 
