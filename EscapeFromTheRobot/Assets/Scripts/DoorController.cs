@@ -20,4 +20,16 @@ public class DoorController : MonoBehaviour
             GetComponent<Collider>().enabled = false;
         }
     }
+
+    public void CloseDoor(bool closeDoor)
+    {
+        if (closeDoor)
+        {
+            animator.Play("Door");
+        }
+        else
+        {
+            animator.Play("DoorOpen");
+        }
+     }
 }

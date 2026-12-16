@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.AI.Navigation;
 using UnityEngine;
 
 public class RoomData : MonoBehaviour
@@ -19,7 +20,15 @@ public class RoomData : MonoBehaviour
     public List<RoomData> extraRoomObjects = new List<RoomData>();
     public List<RoomData> doorObjects = new List<RoomData>();
     public Bounds bounds;
+    public DoorController myEntranceDoor;
+    /*private NavMeshSurface navMesh;
 
+    public void Start()
+    {
+        navMesh = GetComponentInChildren<NavMeshSurface>();
+        if (navMesh == null) return;
+        navMesh.BuildNavMesh();
+    }*/
 
     public void CalculateBounds()
     {

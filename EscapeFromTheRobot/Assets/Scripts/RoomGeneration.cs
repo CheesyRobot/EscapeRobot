@@ -54,6 +54,7 @@ public class RoomGeneration : MonoBehaviour
     }
 
     public void GenerateMapAndRetry() {
+        roomCount = 0;
         int g = GenerateRooms();
         for (int map = 0; map < mapRetries && g == -1; map++)
         {
@@ -84,8 +85,11 @@ public class RoomGeneration : MonoBehaviour
         }
         foreach (RoomData r in InstantiatedRooms)
         {
-            if (r.mainExit)
-                Instantiate(doorPrefab, r.mainExit);
+            if (r.mainEntrance)
+            {
+                GameObject a = Instantiate(doorPrefab, r.mainEntrance);
+                r.myEntranceDoor = a.GetComponent<DoorController>();
+            }
         }
 
         if (navMesh != null)
@@ -301,5 +305,26 @@ public class RoomGeneration : MonoBehaviour
             }
         }
         return waypoints;
+    }
+
+    public void DestroyOldRooms(int index)
+    {
+        if (index < 0) return;
+        if (index >= InstantiatedRooms.Count) return;
+        for (int i = 0; i <= index; i++)
+        {
+            RoomData r = InstantiatedRooms[i];
+            Destroy(r.gameObject);
+        }
+        InstantiatedRooms.RemoveRange(0, index+1);
+        if (InstantiatedRooms[0].myEntranceDoor != null)
+        {
+            InstantiatedRooms[0].myEntranceDoor.CloseDoor(true);
+        }
+    }
+
+    public void UpdateNavMesh()
+    {
+        navMesh.UpdateNavMesh(navMesh.navMeshData);
     }
 }

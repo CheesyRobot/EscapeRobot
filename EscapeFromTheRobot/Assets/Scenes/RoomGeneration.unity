@@ -314,7 +314,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  mouseSensitivity: 40
+  mouseSensitivity: 60
   playerBody: {fileID: 628799535}
 --- !u!114 &393059898 stripped
 MonoBehaviour:
@@ -1963,6 +1963,7 @@ MonoBehaviour:
   openedDoors: 0
   nextEnemySpawn: 0
   enemyDoorCounter: 0
+  roomsBehindToKeep: 3
 --- !u!4 &1932129046
 Transform:
   m_ObjectHideFlags: 0

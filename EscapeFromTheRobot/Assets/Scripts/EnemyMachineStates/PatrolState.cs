@@ -40,6 +40,7 @@ public class PatrolState : BaseState
         currentWaypointIndex++;
         if (currentWaypointIndex >= Waypoints.Count)
         {
+            Debug.Log("Enemy has reached the last waypoint. Disabling enemy. " + currentWaypointIndex);
             GameManager.Instance.EnableEnemy(false);
         }else
             agent.SetDestination(Waypoints[currentWaypointIndex].position);

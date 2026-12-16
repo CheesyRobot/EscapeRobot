@@ -150,6 +150,8 @@ public class EnemyController : MonoBehaviour
     }
     public void RemoveWaypointAt(int index)
     {
+        if(Waypoints == null || Waypoints.Count == 0 || index < 0 || index >= Waypoints.Count){
+            return;}
         Waypoints.RemoveAt(index);
     }
 
