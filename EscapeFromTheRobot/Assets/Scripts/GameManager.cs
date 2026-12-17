@@ -15,7 +15,6 @@ public class GameManager : MonoBehaviour
     public int nextEnemySpawn = 0;
     public int enemyDoorCounter = 0;
     public int roomsBehindToKeep = 3;
-    private int roomCount => roomGeneration.roomCount;
     private void Awake()
     {
         Instance = this;

@@ -84,21 +84,6 @@ public class RoomGeneration : MonoBehaviour
             roomCount = 0;
             g = GenerateRooms();
         }
-
-        // Add doors to entrances of rooms
-        foreach (RoomData r in InstantiatedRooms)
-        {
-            if (r.mainEntrance)
-            {
-                GameObject a = Instantiate(doorPrefab, r.mainEntrance);
-                r.myEntranceDoor = a.GetComponent<DoorController>();
-            }
-        }
-
-        if (navMesh != null)
-        {
-            navMesh.BuildNavMesh();
-        }
     }
 
     // Generates a version of the map, returns -1 if it fails to generate a map, 0 if it succeeds
@@ -168,6 +153,22 @@ public class RoomGeneration : MonoBehaviour
                 }
             }
         }
+
+        // Add doors to entrances of rooms
+        foreach (RoomData r in InstantiatedRooms)
+        {
+            if (r.mainEntrance)
+            {
+                GameObject a = Instantiate(doorPrefab, r.mainEntrance);
+                r.myEntranceDoor = a.GetComponent<DoorController>();
+            }
+        }
+
+        if (navMesh != null)
+        {
+            navMesh.BuildNavMesh();
+        }
+
         return 0;
     }
 
@@ -185,6 +186,7 @@ public class RoomGeneration : MonoBehaviour
         instantiated = InstantiateRoomAt(nextRoom, nextRoom.mainEntrance, lastRoom.mainExit);//, invertRoomZ);
         AddExtraRooms(instantiated);
         instantiated.CalculateBounds();
+        // Checking intersections 
         int intersections = 0;
         int extraCount = 0;
         int roomcnt = RoomPrefabs.Count;
@@ -198,6 +200,7 @@ public class RoomGeneration : MonoBehaviour
                 {
                     //Debug.Log(instantiated.gameObject.name + " intersects with" + room.gameObject.name);
                     intersections++;
+                    break;
                 }
             }
             if(intersections == 0) { i = retries; }
